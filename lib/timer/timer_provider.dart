@@ -36,6 +36,22 @@ class Timer extends _$Timer {
     switch (state.value!) {
       case TimerRunning(:int duration):
         _tickerSubscription?.pause();
+        state = AsyncData(TimerPaused(duration));
+      case _:
     }
+  }
+
+  void resumeTimer() {
+    switch (state.value!) {
+      case TimerPaused(:int duration):
+        _tickerSubscription?.resume();
+        state = AsyncData(TimerRunning(duration));
+      case _:
+    }
+  }
+
+  void resetTimer() {
+    _tickerSubscription?.cancel();
+    state = AsyncData(TimerInitial(_duration));
   }
 }
