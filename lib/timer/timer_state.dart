@@ -9,3 +9,24 @@ final class TimerInitial extends TimerState {
   @override
   String toString() => 'TimerInitial(duration: $duration)';
 }
+
+final class TimerRunning extends TimerState {
+  const TimerRunning(super.duration);
+
+  @override
+  String toString() => 'TimerRunning(duration: $duration)';
+}
+
+final class TimerPaused extends TimerState {
+  const TimerPaused(super.duration);
+
+  @override
+  String toString() => 'TimerPaused(duration: $duration)';
+}
+
+final class TimerFinished extends TimerState {
+  const TimerFinished() : super(0);
+
+  @override
+  String toString() => 'TimerFinished()';
+}
